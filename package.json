@@ -38,23 +38,23 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "node .husky/install.mjs",
-    "prepack": "npm run build",
+    "prepack": "pnpm run build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "test:release": "pnpm run build && node --test test/package/*.test.js"
   },
   "dependencies": {
-    "gtfs": "5.0.0-beta.2"
+    "gtfs": "5.0.0-beta.3"
   },
   "devDependencies": {
     "@types/node": "^26",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.10.2",
-    "tsdown": "^0.23.8",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "tsdown": "^0.23.10",
     "typescript": "7.1.0-beta",
-    "oxlint": "1.96.0",
-    "release-it": "^21.1.3",
+    "oxlint": "1.98.0",
+    "release-it": "^21.2.0",
     "@release-it/keep-a-changelog": "^8.0.1",
     "publint": "^0.3.25",
     "@arethetypeswrong/core": "^0.18.5"
@@ -101,7 +101,7 @@
   "lint-staged": {
     "*.{js,mjs,ts,json,md,yml,yaml}": "prettier --write"
   },
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.29.0",
   "sideEffects": false,
   "exports": {
     ".": {

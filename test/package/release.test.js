@@ -8,16 +8,13 @@ import { join, resolve } from 'node:path';
 test('packed package contains runnable ESM, CLI, types and public documentation', async (t) => {
   const directory = await mkdtemp(join(tmpdir(), 'validator-package-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
-  const packOutput = JSON.parse(
+  const packed = JSON.parse(
     execFileSync(
-      'npm',
+      'pnpm',
       ['pack', '--ignore-scripts', '--json', '--pack-destination', directory],
       { encoding: 'utf8' },
     ),
   );
-  const packed = Array.isArray(packOutput)
-    ? packOutput[0]
-    : Object.values(packOutput)[0];
   const files = packed.files.map((file) => file.path);
   for (const file of [
     'dist/index.js',
