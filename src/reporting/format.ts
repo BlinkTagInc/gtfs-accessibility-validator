@@ -5,7 +5,11 @@ import type {
 } from '../types/result.ts';
 
 export function formatPercent(ratio: number): string {
-  return Number.isFinite(ratio) ? `${Math.round(ratio * 1000) / 10}%` : 'n/a';
+  if (!Number.isFinite(ratio)) return 'n/a';
+  const percent = Math.round(ratio * 1000) / 10;
+  if (percent === 100 && ratio < 1) return '>99.9%';
+  if (percent === 0 && ratio > 0) return '<0.1%';
+  return `${percent}%`;
 }
 
 const labels: Record<string, string> = {
