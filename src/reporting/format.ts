@@ -5,10 +5,16 @@ import type {
 } from '../types/result.ts';
 
 export function formatPercent(ratio: number): string {
-  if (!Number.isFinite(ratio)) return 'n/a';
+  if (!Number.isFinite(ratio)) {
+    return 'n/a';
+  }
   const percent = Math.round(ratio * 1000) / 10;
-  if (percent === 100 && ratio < 1) return '>99.9%';
-  if (percent === 0 && ratio > 0) return '<0.1%';
+  if (percent === 100 && ratio < 1) {
+    return '>99.9%';
+  }
+  if (percent === 0 && ratio > 0) {
+    return '<0.1%';
+  }
   return `${percent}%`;
 }
 

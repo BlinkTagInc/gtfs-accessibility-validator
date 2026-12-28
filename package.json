@@ -17,6 +17,9 @@
   },
   "license": "MIT",
   "author": "Brendan Nee <brendan@blinktag.com>",
+  "contributors": [
+    "Andre Luiz Batista"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -49,12 +52,12 @@
   "devDependencies": {
     "@types/node": "^26",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "tsdown": "^0.23.10",
-    "typescript": "7.1.0-beta",
-    "oxlint": "1.98.0",
-    "release-it": "^21.2.0",
+    "tsdown": "^0.23.13",
+    "typescript": "7.1.2",
+    "oxlint": "1.100.0",
+    "release-it": "^21.3.0",
     "@release-it/keep-a-changelog": "^8.0.1",
     "publint": "^0.3.25",
     "@arethetypeswrong/core": "^0.18.5"
@@ -101,7 +104,7 @@
   "lint-staged": {
     "*.{js,mjs,ts,json,md,yml,yaml}": "prettier --write"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.31.0",
   "sideEffects": false,
   "exports": {
     ".": {
